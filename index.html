@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rabit – Log In</title>
+<meta name="claude:search" content="A mobile login screen for Rabit, a fleet-checking app. Shows a welcome heading, a cute bunny mascot illustration, a Philippines +63 phone number field, a password field, a stay-logged-in checkbox, a Log In button and a Sign Up link.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ color-scheme:light;box-sizing:border-box;
+ padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+ --bg:#f6f1e9;--card:#fff;--ink:#241c14;--sub:#8a8073;--line:#ece4d8;--accent:#ff6a39;--accent-dark:#e85a2a;--dot:#e6dccb;
+}
+*{box-sizing:inherit}
+html,body{margin:0;min-height:100%;background:var(--bg);font-family:Inter,system-ui,sans-serif}
+@media(min-width:600px){
+ body{min-height:100vh;background:var(--bg)}
+ .app{width:430px;min-height:880px;margin:18px auto;border-radius:30px;background:var(--bg);box-shadow:0 20px 60px rgba(60,45,20,.16)}
+ .hero{border-radius:30px 30px 0 0}
+}
+.app{position:relative;max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);overflow:hidden;padding:0 19px 40px}
+.hero{position:absolute;left:0;top:0;width:100%;height:277px;background:
+ radial-gradient(circle,var(--dot) 1.4px,transparent 1.8px) 0 0/20px 20px,
+ var(--bg)}
+.hero{pointer-events:none}
+.hero svg{pointer-events:auto}
+.content{position:relative;z-index:1}
+#bot{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hero svg{position:absolute;right:-10px;top:4px;width:300px;height:260px;max-width:100%}
+.content{position:relative;padding-top:38px}
+.logo{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:27px;letter-spacing:-.5px;color:var(--ink);margin:0}
+h1{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:40px;line-height:40px;letter-spacing:-1px;color:var(--ink);margin:46px 0 0;max-width:230px}
+.sub{margin:20px 0 0;width:210px;font-size:15.5px;line-height:21px;color:var(--sub);letter-spacing:-.1px}
+.field{position:relative;display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;height:58px;box-shadow:0 2px 10px rgba(60,45,20,.04)}
+.phone{margin-top:34px}
+.pw{margin-top:15px}
+.cc{display:flex;align-items:center;gap:9px;padding:0 13px 0 9px;height:34px;border-right:1px solid var(--line);margin-right:11px}
+.flag{width:33px;height:33px;border-radius:50%;background:#f2ede3;display:flex;align-items:center;justify-content:center}
+.cc span{font-size:12px;letter-spacing:1.5px;color:var(--ink);font-weight:500}
+.inp{flex:1;padding-left:0}
+.pw .inp{padding-left:13px}
+label{display:block;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#c75a2f;line-height:1}
+input[type=tel],input[type=password],input[type=text]{border:0;outline:0;background:transparent;width:100%;font:400 19px Inter,sans-serif;color:var(--ink);padding:3px 0 0;margin-top:2px}
+input::placeholder{color:#c9bfae}
+.eye{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:0;padding:4px;cursor:pointer;display:flex}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:19px}
+.chk{display:flex;align-items:center;gap:13px;font-size:16px;color:#4a4236;cursor:pointer}
+.chk input{display:none}
+.box{width:18px;height:18px;border-radius:5px;background:var(--accent);display:flex;align-items:center;justify-content:center}
+.chk input:not(:checked)+.box{background:#fff;border:1.5px solid #d8cdb8}
+.chk input:not(:checked)+.box svg{display:none}
+.forgot{color:var(--accent-dark);font-size:16px;text-decoration:none}
+.login{display:block;width:100%;height:54px;margin-top:34px;border:0;border-radius:27px;background:var(--accent);color:#fff;font:800 18px "Plus Jakarta Sans",sans-serif;box-shadow:0 10px 24px rgba(255,106,57,.35);cursor:pointer}
+.signup{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:21px;font-size:15px;color:#4a4236}
+.pill{display:flex;align-items:center;gap:6px;background:#fdece2;color:var(--accent-dark);font-weight:600;font-size:17px;padding:0 14px;height:37px;border-radius:20px;text-decoration:none}
+.gift{margin-top:22px;padding:16px 14px 18px;border-radius:20px;background:linear-gradient(160deg,#2a2016,#1d150e);box-shadow:0 10px 22px rgba(40,25,10,.22)}
+.gift[hidden]{display:none}
+.gl{font:600 15px "Plus Jakarta Sans",sans-serif;color:#d8b89a;letter-spacing:.3px;margin-bottom:14px}
+.boxes{display:flex;gap:7px}
+.boxes i{flex:1;aspect-ratio:1/1.28;border-radius:13px;background:#3c2d1e;display:flex;align-items:center;justify-content:center;font:600 24px "Plus Jakarta Sans",sans-serif;font-style:normal;color:#ffd9b8}
+.login[disabled]{opacity:.5;cursor:not-allowed}
+.cooldown{margin-top:14px;text-align:center;font-size:14px;color:var(--sub)}
+.cooldown[hidden]{display:none}
+.cooldown span{font-weight:700;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.overlay{position:fixed;inset:0;background:rgba(36,28,20,.55);display:flex;align-items:center;justify-content:center;padding:24px;z-index:50}
+.overlay[hidden]{display:none}
+.modal{width:100%;max-width:340px;background:#fff;border-radius:22px;padding:24px 22px 20px;box-shadow:0 20px 50px rgba(40,25,10,.25)}
+.modal.wide{max-width:380px}
+.modal h3{margin:0 0 16px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:20px;color:var(--ink)}
+.modal label{display:block;font-size:11px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--sub);margin:14px 0 6px}
+.modal label:first-of-type{margin-top:0}
+.modal input{width:100%;height:46px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:400 16px Inter,sans-serif;color:var(--ink);outline:0}
+.merr{margin-top:10px;font-size:13px;color:#d6334a}
+.merr[hidden]{display:none}
+.mbtn{width:100%;height:48px;margin-top:20px;border:0;border-radius:24px;background:var(--accent);color:#fff;font:700 16px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.mclose{width:100%;height:42px;margin-top:10px;border:0;background:none;color:var(--sub);font:500 15px Inter,sans-serif;cursor:pointer}
+.plabel{font-size:12px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--sub);margin-bottom:10px}
+.plist{max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.pempty{font-size:14px;color:#b0a692;padding:10px 0}
+.pitem{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--ink)}
+.pitem .pcode{font-weight:700;font-family:"Plus Jakarta Sans",sans-serif;letter-spacing:1px}
+.pitem .ptime{font-size:11px;color:#b0a692}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="hero">
+  <svg viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg" id="bot" style="cursor:pointer">
+   <circle cx="195" cy="140" r="108" fill="none" stroke="#ecdcc9" stroke-width="1.5" stroke-dasharray="3 4"/>
+   <circle cx="195" cy="140" r="78" fill="none" stroke="#f1e4d2" stroke-width="1.5" stroke-dasharray="3 4"/>
+   <!-- mini rabbit badge: top right -->
+   <g>
+    <circle cx="268" cy="88" r="22" fill="#fff"/>
+    <path d="M259 76q-7-16 1-19t7 15" fill="#ffe9d6" stroke="#ffb27a" stroke-width="1.2"/>
+    <path d="M277 76q7-16-1-19t-7 15" fill="#ffe9d6" stroke="#ffb27a" stroke-width="1.2"/>
+    <path d="M261 74q-4-10 1-12t4 9" fill="#ffb9a3"/>
+    <path d="M275 74q4-10-1-12t-4 9" fill="#ffb9a3"/>
+    <ellipse cx="268" cy="91" rx="13" ry="11" fill="#fdf8f1"/>
+    <circle cx="264" cy="90" r="1.6" fill="#2a1d12"/><circle cx="272" cy="90" r="1.6" fill="#2a1d12"/>
+    <ellipse cx="268" cy="94" rx="2" ry="1.3" fill="#ff8a55"/>
+    <circle cx="260" cy="93" r="2" fill="#ffc1b0" opacity=".7"/><circle cx="276" cy="93" r="2" fill="#ffc1b0" opacity=".7"/>
+   </g>
+   <!-- mini rabbit badge: left -->
+   <g>
+    <circle cx="118" cy="72" r="20" fill="#fff"/>
+    <path d="M110 61q-6-14 1-17t6 13" fill="#ffe9d6" stroke="#ffb27a" stroke-width="1.1"/>
+    <path d="M126 61q6-14-1-17t-6 13" fill="#ffe9d6" stroke="#ffb27a" stroke-width="1.1"/>
+    <ellipse cx="118" cy="75" rx="12" ry="10" fill="#fdf8f1"/>
+    <circle cx="114" cy="74" r="1.5" fill="#2a1d12"/><circle cx="122" cy="74" r="1.5" fill="#2a1d12"/>
+    <ellipse cx="118" cy="78" rx="1.8" ry="1.2" fill="#ff8a55"/>
+    <path d="M107 75q6 22 14 0" fill="#ff6a39" opacity=".9"/>
+   </g>
+   <!-- mini rabbit badge: bottom right -->
+   <g>
+    <circle cx="246" cy="206" r="19" fill="#fff"/>
+    <path d="M239 196q-5-12 1-14t5 11" fill="#ffe9d6" stroke="#ffb27a" stroke-width="1.1"/>
+    <path d="M253 196q5-12-1-14t-5 11" fill="#ffe9d6" stroke="#ffb27a" stroke-width="1.1"/>
+    <ellipse cx="246" cy="209" rx="11" ry="9.5" fill="#fdf8f1"/>
+    <circle cx="242" cy="208" r="1.4" fill="#2a1d12"/><circle cx="250" cy="208" r="1.4" fill="#2a1d12"/>
+    <ellipse cx="246" cy="212" rx="1.7" ry="1.1" fill="#ff8a55"/>
+    <path d="M237 210q9 6 18 0" stroke="#ff6a39" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+   </g>
+   <!-- main rabbit -->
+   <ellipse cx="195" cy="232" rx="42" ry="8" fill="#e8c9ab" opacity=".45"/>
+   <path d="M172 70q-16-48 2-56t17 46q2 12-4 20z" fill="#fdf8f1" stroke="#f3e4cf" stroke-width="1.5"/>
+   <path d="M218 70q16-48-2-56t-17 46q-2 12 4 20z" fill="#fdf8f1" stroke="#f3e4cf" stroke-width="1.5"/>
+   <path d="M178 62q-9-34 2-40t10 32q1 9-3 14z" fill="#ffc9b0"/>
+   <path d="M212 62q9-34-2-40t-10 32q-1 9 3 14z" fill="#ffc9b0"/>
+   <ellipse cx="163" cy="168" rx="16" ry="22" fill="#fdf8f1" transform="rotate(18 163 168)"/>
+   <ellipse cx="227" cy="168" rx="16" ry="22" fill="#fdf8f1" transform="rotate(-18 227 168)"/>
+   <ellipse cx="195" cy="165" rx="58" ry="62" fill="#fdf8f1" stroke="#f3e4cf" stroke-width="1.5"/>
+   <path d="M165 195q30 40 60 0q6 28-30 32t-30-32z" fill="#ff6a39"/>
+   <path d="M178 198h34l-17 16z" fill="#fff"/>
+   <ellipse cx="195" cy="178" rx="40" ry="33" fill="#fffdf9"/>
+   <circle cx="176" cy="172" r="5.5" fill="#2a1d12"/>
+   <circle cx="214" cy="172" r="5.5" fill="#2a1d12"/>
+   <circle cx="174.5" cy="170" r="1.6" fill="#fff"/>
+   <circle cx="212.5" cy="170" r="1.6" fill="#fff"/>
+   <ellipse cx="195" cy="190" rx="7.5" ry="5.5" fill="#ff8a55"/>
+   <path d="M180 198q15 12 30 0" stroke="#e8763f" stroke-width="2" fill="none" stroke-linecap="round"/>
+   <circle cx="159" cy="184" r="7" fill="#ffb3a0" opacity=".7"/><circle cx="231" cy="184" r="7" fill="#ffb3a0" opacity=".7"/>
+  </svg>
+ </div>
+ <div class="content">
+  <h2 class="logo">Rabit</h2>
+  <h1>Join the<br>fleet</h1>
+  <p class="sub">Set up your account and grab your exclusive gift code.</p>
+
+  <div class="field phone">
+   <div class="cc">
+    <div class="flag"><svg width="31" height="31" viewBox="0 0 31 31"><defs><clipPath id="c"><circle cx="15.5" cy="15.5" r="15.5"/></clipPath></defs><g clip-path="url(#c)"><rect width="31" height="16" fill="#0038a8"/><rect y="15.5" width="31" height="16" fill="#ce1126"/><path d="M0 0L17 15.5L0 31z" fill="#fff"/><circle cx="5" cy="15.5" r="2.4" fill="#fcd116"/></g></svg></div>
+    <span>+63</span>
+   </div>
+   <div class="inp"><label for="ph">Phone number</label><input id="ph" type="tel" placeholder="Your number" inputmode="numeric"></div>
+  </div>
+
+  <div class="field pw">
+   <div class="inp"><label for="pw">Password</label><input id="pw" type="password" placeholder="Your password"></div>
+   <button class="eye" type="button" aria-label="Show password" id="eye">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6c7494" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg>
+   </button>
+  </div>
+
+  <button class="login" type="button" id="gen">Generate</button>
+  <div class="cooldown" id="cooldown" hidden>Next code ready in <span id="cdtime">24:00:00</span></div>
+
+  <div class="gift" id="gift" hidden>
+   <div class="gl">GIFT CODE</div>
+   <div class="boxes" id="boxes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+ </div>
+</div>
+
+<div class="overlay" id="adminLoginOv" hidden>
+ <div class="modal">
+  <h3>Admin Login</h3>
+  <label>Username</label>
+  <input type="text" id="au" placeholder="Username">
+  <label>Password</label>
+  <input type="password" id="ap" placeholder="Password">
+  <div class="merr" id="aerr" hidden>Invalid username or password.</div>
+  <button class="mbtn" id="aloginbtn">Log In</button>
+  <button class="mclose" id="aclose">Cancel</button>
+ </div>
+</div>
+
+<div class="overlay" id="adminPanelOv" hidden>
+ <div class="modal wide">
+  <h3>Admin Panel</h3>
+  <div class="plabel">Generated gift codes</div>
+  <div class="plist" id="plist"><div class="pempty">No codes generated yet.</div></div>
+  <button class="mclose" id="pclose">Close</button>
+ </div>
+</div>
+
+<script>
+var pw=document.getElementById('pw');
+document.getElementById('eye').addEventListener('click',function(){pw.type=pw.type==='password'?'text':'password'});
+var COOLDOWN_MS=24*60*60*1000;
+var cdInterval=null;
+function getCooldowns(){try{var r=localStorage.getItem('gb_cooldowns');return r?JSON.parse(r):{}}catch(e){return{}}}
+function setCooldown(num,ts){try{var c=getCooldowns();c[num]=ts;localStorage.setItem('gb_cooldowns',JSON.stringify(c))}catch(e){}}
+function fmt(ms){
+ var s=Math.max(0,Math.floor(ms/1000));
+ var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;
+ return [h,m,sec].map(function(v){return String(v).padStart(2,'0')}).join(':');
+}
+function startCountdown(until){
+ var genBtn=document.getElementById('gen'),cd=document.getElementById('cooldown'),cdt=document.getElementById('cdtime');
+ genBtn.disabled=true;
+ cd.hidden=false;
+ clearInterval(cdInterval);
+ cdInterval=setInterval(function(){
+  var left=until-Date.now();
+  if(left<=0){
+   clearInterval(cdInterval);
+   cd.hidden=true;
+   genBtn.disabled=false;
+   return;
+  }
+  cdt.textContent=fmt(left);
+ },1000);
+ cdt.textContent=fmt(until-Date.now());
+}
+function checkExistingCooldown(){
+ var num=document.getElementById('ph').value.trim();
+ if(!num)return;
+ var c=getCooldowns();
+ if(c[num]&&c[num]>Date.now()){startCountdown(c[num])}
+ else{
+  clearInterval(cdInterval);
+  document.getElementById('cooldown').hidden=true;
+  document.getElementById('gen').disabled=false;
+ }
+}
+document.getElementById('ph').addEventListener('input',checkExistingCooldown);
+document.getElementById('gen').addEventListener('click',function(){
+ var num=document.getElementById('ph').value.trim();
+ if(!num){document.getElementById('ph').focus();return}
+ var c=getCooldowns();
+ if(c[num]&&c[num]>Date.now()){startCountdown(c[num]);return}
+ var code=String(Math.floor(Math.random()*1000000)).padStart(6,'0');
+ document.getElementById('gift').hidden=false;
+ document.querySelectorAll('#boxes i').forEach(function(b,i){b.textContent=code[i]});
+ try{location.hash='giftcode'}catch(e){}
+ var until=Date.now()+COOLDOWN_MS;
+ setCooldown(num,until);
+ startCountdown(until);
+ try{
+  var codes=[];
+  var raw=localStorage.getItem('gb_codes');
+  if(raw)codes=JSON.parse(raw);
+  codes.push({code:code,number:num,time:new Date().toLocaleString()});
+  localStorage.setItem('gb_codes',JSON.stringify(codes));
+ }catch(e){}
+});
+checkExistingCooldown();
+var botClicks=0,botTimer=null;
+document.getElementById('bot').addEventListener('click',function(){
+ botClicks++;
+ clearTimeout(botTimer);
+ botTimer=setTimeout(function(){botClicks=0},700);
+ if(botClicks>=3){
+  botClicks=0;
+  document.getElementById('au').value='';
+  document.getElementById('ap').value='';
+  document.getElementById('aerr').hidden=true;
+  document.getElementById('adminLoginOv').hidden=false;
+ }
+});
+document.getElementById('aclose').addEventListener('click',function(){document.getElementById('adminLoginOv').hidden=true});
+function renderPanel(){
+ var list=document.getElementById('plist'),codes=[];
+ try{var raw=localStorage.getItem('gb_codes');if(raw)codes=JSON.parse(raw)}catch(e){}
+ if(!codes.length){list.innerHTML='<div class="pempty">No codes generated yet.</div>';return}
+ list.innerHTML=codes.slice().reverse().map(function(c){
+  return '<div class="pitem"><span class="pcode">'+c.code+(c.number?' &middot; '+c.number:'')+'</span><span class="ptime">'+c.time+'</span></div>';
+ }).join('');
+}
+document.getElementById('aloginbtn').addEventListener('click',function(){
+ var u=document.getElementById('au').value.trim(),p=document.getElementById('ap').value;
+ if(u==='admin'&&p==='admin123'){
+  document.getElementById('adminLoginOv').hidden=true;
+  renderPanel();
+  document.getElementById('adminPanelOv').hidden=false;
+ }else{
+  document.getElementById('aerr').hidden=false;
+ }
+});
+document.getElementById('pclose').addEventListener('click',function(){document.getElementById('adminPanelOv').hidden=true});
+</script>
+</body>
+</html>
