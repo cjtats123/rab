@@ -57,8 +57,8 @@ input::placeholder{color:#c9bfae}
 .gift{margin-top:22px;padding:16px 14px 18px;border-radius:20px;background:linear-gradient(160deg,#2a2016,#1d150e);box-shadow:0 10px 22px rgba(40,25,10,.22)}
 .gift[hidden]{display:none}
 .gl{font:600 15px "Plus Jakarta Sans",sans-serif;color:#d8b89a;letter-spacing:.3px;margin-bottom:14px}
-.boxes{display:flex;gap:7px}
-.boxes i{flex:1;aspect-ratio:1/1.28;border-radius:13px;background:#3c2d1e;display:flex;align-items:center;justify-content:center;font:600 24px "Plus Jakarta Sans",sans-serif;font-style:normal;color:#ffd9b8}
+.boxes{display:flex;gap:4px}
+.boxes i{flex:1;aspect-ratio:1/1.6;border-radius:10px;background:#3c2d1e;display:flex;align-items:center;justify-content:center;font:600 16px "Plus Jakarta Sans",sans-serif;font-style:normal;color:#ffd9b8}
 .login[disabled]{opacity:.5;cursor:not-allowed}
 .cooldown{margin-top:14px;text-align:center;font-size:14px;color:var(--sub)}
 .cooldown[hidden]{display:none}
@@ -167,7 +167,7 @@ input::placeholder{color:#c9bfae}
 
   <div class="gift" id="gift" hidden>
    <div class="gl">GIFT CODE</div>
-   <div class="boxes" id="boxes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="boxes" id="boxes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
  </div>
 </div>
@@ -240,7 +240,12 @@ document.getElementById('gen').addEventListener('click',function(){
  if(!num){document.getElementById('ph').focus();return}
  var c=getCooldowns();
  if(c[num]&&c[num]>Date.now()){startCountdown(c[num]);return}
- var code=String(Math.floor(Math.random()*1000000)).padStart(6,'0');
+ var code=(function(){
+  var chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  var out='';
+  for(var i=0;i<10;i++){out+=chars[Math.floor(Math.random()*chars.length)]}
+  return out;
+ })();
  document.getElementById('gift').hidden=false;
  document.querySelectorAll('#boxes i').forEach(function(b,i){b.textContent=code[i]});
  try{location.hash='giftcode'}catch(e){}
