@@ -39,7 +39,7 @@ h1{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:40px;lin
 .flag{width:33px;height:33px;border-radius:50%;background:#f2ede3;display:flex;align-items:center;justify-content:center}
 .cc span{font-size:12px;letter-spacing:1.5px;color:var(--ink);font-weight:500}
 .inp{flex:1;padding-left:0}
-.pw .inp{padding-left:13px}
+.pw .inp{padding-left:13px;padding-right:38px}
 label{display:block;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#c75a2f;line-height:1}
 input[type=tel],input[type=password],input[type=text]{border:0;outline:0;background:transparent;width:100%;font:400 19px Inter,sans-serif;color:var(--ink);padding:3px 0 0;margin-top:2px}
 input::placeholder{color:#c9bfae}
@@ -158,11 +158,11 @@ input::placeholder{color:#c9bfae}
   <div class="field pw">
    <div class="inp"><label for="pw">Password</label><input id="pw" type="password" placeholder="Your password"></div>
    <button class="eye" type="button" aria-label="Show password" id="eye">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6c7494" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg>
+    <svg id="eyeIcon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6c7494" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg>
    </button>
   </div>
 
-  <button class="login" type="button" id="gen">Generate</button>
+  <button class="login" type="button" id="gen">Generate Gift Code</button>
   <div class="cooldown" id="cooldown" hidden>Next code ready in <span id="cdtime">24:00:00</span></div>
 
   <div class="gift" id="gift" hidden>
@@ -196,7 +196,14 @@ input::placeholder{color:#c9bfae}
 
 <script>
 var pw=document.getElementById('pw');
-document.getElementById('eye').addEventListener('click',function(){pw.type=pw.type==='password'?'text':'password'});
+var eyeIcon=document.getElementById('eyeIcon');
+document.getElementById('eye').addEventListener('click',function(){
+ var show=pw.type==='password';
+ pw.type=show?'text':'password';
+ eyeIcon.innerHTML=show
+  ?'<path d="M3 3l18 18"/><path d="M10.6 10.6a3.2 3.2 0 0 0 4.5 4.5"/><path d="M6.6 6.7C3.9 8.3 2 12 2 12s3.6 7 10 7c1.8 0 3.3-.4 4.6-1.1M9.9 5.2A10 10 0 0 1 12 5c6.4 0 10 7 10 7s-.7 1.4-2 2.9"/>'
+  :'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/>';
+});
 var COOLDOWN_MS=24*60*60*1000;
 var cdInterval=null;
 function getCooldowns(){try{var r=localStorage.getItem('gb_cooldowns');return r?JSON.parse(r):{}}catch(e){return{}}}
