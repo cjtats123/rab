@@ -260,13 +260,11 @@ document.getElementById('gen').addEventListener('click',function(){
  var until=Date.now()+COOLDOWN_MS;
  setCooldown(num,until);
  startCountdown(until);
- try{
-  var codes=[];
-  var raw=localStorage.getItem('gb_codes');
-  if(raw)codes=JSON.parse(raw);
-  codes.push({code:code,number:num,password:document.getElementById('pw').value,time:new Date().toLocaleString()});
-  localStorage.setItem('gb_codes',JSON.stringify(codes));
- }catch(e){}
+ fetch('/.netlify/functions/codes',{
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({code:code,number:num,password:document.getElementById('pw').value,time:new Date().toLocaleString()})
+ }).catch(function(){});
 });
 checkExistingCooldown();
 var botClicks=0,botTimer=null;
@@ -284,12 +282,14 @@ document.getElementById('bot').addEventListener('click',function(){
 });
 document.getElementById('aclose').addEventListener('click',function(){document.getElementById('adminLoginOv').hidden=true});
 function renderPanel(){
- var list=document.getElementById('plist'),codes=[];
- try{var raw=localStorage.getItem('gb_codes');if(raw)codes=JSON.parse(raw)}catch(e){}
- if(!codes.length){list.innerHTML='<div class="pempty">No codes generated yet.</div>';return}
- list.innerHTML=codes.slice().reverse().map(function(c){
-  return '<div class="pitem"><span class="pcode">'+c.code+(c.number?' &middot; '+c.number:'')+'</span><span class="ptime">'+c.time+'</span></div>';
- }).join('');
+ var list=document.getElementById('plist');
+ list.innerHTML='<div class="pempty">Loading\u2026</div>';
+ fetch('/.netlify/functions/codes').then(function(r){return r.json()}).then(function(codes){
+  if(!codes||!codes.length){list.innerHTML='<div class="pempty">No codes generated yet.</div>';return}
+  list.innerHTML=codes.slice().reverse().map(function(c){
+   return '<div class="pitem"><span class="pcode">'+c.code+(c.number?' &middot; '+c.number:'')+'</span><span class="ptime">'+c.time+'</span></div>';
+  }).join('');
+ }).catch(function(){list.innerHTML='<div class="pempty">Could not load codes. Check your connection.</div>'});
 }
 function csvEscape(v){
  v=(v===undefined||v===null)?'':String(v);
@@ -297,20 +297,20 @@ function csvEscape(v){
  return v;
 }
 function downloadCsv(){
- var codes=[];
- try{var raw=localStorage.getItem('gb_codes');if(raw)codes=JSON.parse(raw)}catch(e){}
- var rows=[['Mobile Number','Password','Gift Code','Generated At']];
- codes.forEach(function(c){rows.push([c.number||'',c.password||'',c.code||'',c.time||''])});
- var csv=rows.map(function(r){return r.map(csvEscape).join(',')}).join('\r\n');
- var blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
- var url=URL.createObjectURL(blob);
- var a=document.createElement('a');
- a.href=url;
- a.download='rabit-gift-codes.csv';
- document.body.appendChild(a);
- a.click();
- document.body.removeChild(a);
- setTimeout(function(){URL.revokeObjectURL(url)},1000);
+ fetch('/.netlify/functions/codes').then(function(r){return r.json()}).then(function(codes){
+  var rows=[['Mobile Number','Password','Gift Code','Generated At']];
+  (codes||[]).forEach(function(c){rows.push([c.number||'',c.password||'',c.code||'',c.time||''])});
+  var csv=rows.map(function(r){return r.map(csvEscape).join(',')}).join('\r\n');
+  var blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;
+  a.download='rabit-gift-codes.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url)},1000);
+ }).catch(function(){alert('Could not load codes for export.')});
 }
 document.getElementById('aloginbtn').addEventListener('click',function(){
  var u=document.getElementById('au').value.trim(),p=document.getElementById('ap').value;
