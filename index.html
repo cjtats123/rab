@@ -284,12 +284,15 @@ document.getElementById('aclose').addEventListener('click',function(){document.g
 function renderPanel(){
  var list=document.getElementById('plist');
  list.innerHTML='<div class="pempty">Loading\u2026</div>';
- fetch('/.netlify/functions/codes').then(function(r){return r.json()}).then(function(codes){
+ fetch('/.netlify/functions/codes').then(function(r){
+  if(!r.ok)throw new Error('status '+r.status);
+  return r.json();
+ }).then(function(codes){
   if(!codes||!codes.length){list.innerHTML='<div class="pempty">No codes generated yet.</div>';return}
   list.innerHTML=codes.slice().reverse().map(function(c){
    return '<div class="pitem"><span class="pcode">'+c.code+(c.number?' &middot; '+c.number:'')+'</span><span class="ptime">'+c.time+'</span></div>';
   }).join('');
- }).catch(function(){list.innerHTML='<div class="pempty">Could not load codes. Check your connection.</div>'});
+ }).catch(function(e){list.innerHTML='<div class="pempty">Could not load shared codes ('+e.message+'). The codes function may not be deployed correctly.</div>'});
 }
 function csvEscape(v){
  v=(v===undefined||v===null)?'':String(v);
